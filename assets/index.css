@@ -82,7 +82,8 @@ footer {
   height: 40px;
 }
 
-.backToTop {
+.backToTop,
+.backToTopMb {
   position: absolute;
   bottom: 20px;
   right: 20px;
@@ -93,6 +94,10 @@ footer {
   text-decoration: none;
   color: black;
   font-size: x-large;
+}
+
+.backToTopMb {
+  display: none;
 }
 
 .contactTable,
@@ -138,11 +143,33 @@ footer {
   .homeContent {
     flex-direction: column;
   }
+
+  .backToTop {
+    display: none;
+  }
+
+  .backToTopMb {
+    display: block;
+  }
 }
 
 @media screen and (min-width: 478px) and (max-width: 768px) {
   nav > ul {
     flex-direction: row;
+    border: 1px solid;
+    border-radius: 10px;
+    gap: 0;
+  }
+
+  nav > ul > li {
+    border-right: 1px solid;
+    border-collapse: collapse;
+    padding: 0.5em;
+    flex-grow: 1;
+  }
+
+  nav > ul > li:last-child {
+    border-right: none;
   }
 }
 

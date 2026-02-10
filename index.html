@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Single Page Site</title>
+    <link rel="stylesheet" href="./assets/index.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Header</h1>
+    </header>
+    <main>
+      <nav>
+        <ul>
+          <li><a href="./home.html" target="contentFrame">Home</a></li>
+          <li><a href="./about.html" target="contentFrame">About Us</a></li>
+          <li>
+            <a href="./contact.html" target="contentFrame">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="content">
+        <iframe
+          id="contentFrame"
+          name="contentFrame"
+          src="./home.html"
+          frameborder="0"
+        >
+        </iframe>
+      </div>
+      <aside>Ads</aside>
+    </main>
+    <footer>
+      <h1>Footer</h1>
+    </footer>
+  </body>
+</html>

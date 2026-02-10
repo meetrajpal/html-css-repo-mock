@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <style>
+      main {
+        display: flex;
+        gap: 0.5em;
+      }
+      div {
+        border: 1px solid;
+        padding: 0.5em;
+        width: 161px;
+        height: 40px;
+      }
+
+      @media screen and (max-width: 667px) {
+        main {
+          flex-direction: column;
+        }
+      }
+    </style>
+    <script>
+      function handleDragStart(e) {
+        e.dataTransfer.setData("text", e.target.id);
+      }
+
+      function handleDragOver(e) {
+        e.preventDefault();
+      }
+
+      function handleDrop(e) {
+        e.preventDefault();
+        const data = e.dataTransfer.getData("text");
+        e.target.appendChild(document.getElementById(data));
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Welcome</h1>
+    <main>
+      <div
+        class="box"
+        ondragover="handleDragOver(event)"
+        ondrop="handleDrop(event)"
+      >
+        <img
+          id="simImg1"
+          src="https://www.simform.com/wp-content/uploads/2024/12/simform-logo.svg"
+          alt="Simform Logo"
+          draggable="true"
+          ondragstart="handleDragStart(event)"
+        />
+      </div>
+
+      <div
+        class="box"
+        ondragover="handleDragOver(event)"
+        ondrop="handleDrop(event)"
+      ></div>
+
+      <div
+        class="box"
+        ondragover="handleDragOver(event)"
+        ondrop="handleDrop(event)"
+      ></div>
+    </main>
+  </body>
+</html>
